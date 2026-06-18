@@ -1,0 +1,26 @@
+# Godot generated data
+.godot/
+**/.godot/
+
+# Godot export output
+export/
+exports/
+build/
+builds/
+*.pck
+*.zip
+
+# Runtime logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
