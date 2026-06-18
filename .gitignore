@@ -1,12 +1,16 @@
 # Godot generated data
 .godot/
 **/.godot/
+.import/
+.nomedia
 
-# Godot export output
+# Godot export output and credentials
 export/
 exports/
 build/
 builds/
+export.cfg
+export_credentials.cfg
 *.pck
 *.zip
 
@@ -15,6 +19,14 @@ logs/
 *.log
 *.tmp
 *.bak
+
+# Imported translations generated from CSV files
+*.translation
+
+# Mono-specific files
+.mono/
+data_*/
+mono_crash.*.json
 
 # OS and editor files
 .DS_Store
