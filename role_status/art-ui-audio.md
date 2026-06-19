@@ -5,59 +5,60 @@ Presentation, readability, feedback, and audiovisual direction owner for the 2D 
 
 ## Responsibilities
 - Define the current pixel-art style direction for characters, maps, props, enemies, UI, VFX, and audio.
-- Keep asset requirements scoped to version 0.1: forest opening, guided route, pickup, first combat, and town-square arrival.
-- Maintain a clear distinction between final/usable assets, reference assets, and future placeholders.
-- Specify UI states, combat feedback, hit feedback, pickup feedback, and sound cue needs.
-- Provide prompts or asset requirements when new visual/audio material is needed.
+- Keep asset requirements scoped to version 0.1: forest awakening, guided route, wooden club pickup, first caterpillar fight, and town arrival.
+- Distinguish usable baseline assets, assets needing processing, reference-only images, and deferred polish.
+- Specify UI states, combat feedback, pickup feedback, dialogue feedback, and lightweight sound cue needs.
 
 ## Not Responsible For
 - Core gameplay rules, combat tuning, code implementation, or Godot scene integration unless explicitly asked.
 - Updating core project documents directly without current-turn approval.
-- Expanding art scope into the capital, job/class routes, large open world, final music, or polished full animation sets before version 0.1 is playable.
+- Requesting menus, full inventory, map screen, quest log, portraits, full animation sets, final music, or other out-of-scope 0.1 polish.
 
 ## Current Focus
-- Support the playable 0.1 forest tutorial route with enough readable art and UI to build the first implementation pass.
+- Issue #1: align the 0.1 presentation baseline so later Agents use the same visual inputs and scope boundaries.
 - Current style target: warm, cute, clear adventure pixel art with large readable shapes, soft dark outlines, forest greens, warm browns, and simple expressive characters.
-- Use existing generated assets as the current visual baseline rather than the earlier PixelLab protagonist experiments.
+- Use the existing generated assets under `free-world/assets/` as the 0.1 visual baseline; do not reopen protagonist direction or first-enemy selection for this issue.
 
 ## Latest Work / Findings
-- Usable character assets are in place:
-  - `free-world/assets/sprites/characters/player/hero.png`
-  - `free-world/assets/sprites/characters/npc/sister.png`
-- Usable map asset is in place:
-  - `free-world/assets/maps/forest/opening_forest.png`
-- Teaching combat assets are in place:
-  - `free-world/assets/sprites/items/wooden_club.png`
-  - `free-world/assets/sprites/enemies/forest_caterpillar.png`
-  - `free-world/assets/sprites/enemies/forest_slime.png`
-- UI reference images are in place:
+- Asset existence and visual pass completed for Issue #1.
+- Direct 0.1 baseline inputs:
+  - `free-world/assets/maps/forest/opening_forest.png`: exists, 2048x2048. Usable as the whole forest background for later integration; needs manual collision/trigger work by Programmer in later issues.
+  - `free-world/assets/sprites/characters/player/hero.png`: exists, 1024x1024. Use as the single-frame hero baseline after crop/scale verification.
+  - `free-world/assets/sprites/characters/npc/sister.png`: exists, 1024x1024. Use as the single-frame town girl baseline after crop/scale verification.
+  - `free-world/assets/sprites/items/wooden_club.png`: exists, 2048x2048. Official first weapon baseline; treat as rough wooden club / abandoned forest object, not a fresh wooden stick.
+  - `free-world/assets/sprites/enemies/forest_caterpillar.png`: exists, 2048x2048. Official first enemy baseline for the main 0.1 route.
+- Reference-only inputs:
   - `free-world/assets/references/ui/hotbar_reference.png`
   - `free-world/assets/references/ui/health_ui_reference.png`
   - `free-world/assets/references/ui/dialogue_ui_reference.png`
-- The user now wants the teaching weapon treated as a wooden club / abandoned wild object rather than a fresh stick.
-- The caterpillar monster and forest slime are both valid tutorial-scene weak enemy assets; caterpillar can serve the first scripted fight, slime can be a secondary weak enemy or reserve.
+- The UI reference images establish warm wood/gold panel language, heart/HP treatment, quick-slot framing, and dialogue-box tone; they should not be treated as ready sliced production UI.
+- Visual inspection shows checkerboard backgrounds in the generated character, weapon, enemy, and UI reference images. Alpha sampling found no transparent pixels, so these images need transparency cleanup or masking before being treated as transparent sprites.
+- Forest slime remains a reserve weak enemy asset only; it is not part of the 0.1 main-route first fight.
 
 ## Proposed Changes
-- Producer or Programmer should update core docs from "wooden stick" to "wooden club" if this change is accepted as canonical.
-- Producer or Programmer should clarify whether the first enemy remains the caterpillar monster or changes to forest slime; current art supports either, but the existing docs still name a larva/caterpillar-style first enemy.
-- Add a project asset tracking document such as `docs/PLACEHOLDER_ASSETS.md` or `docs/ASSET_LIST.md` so final, reference, placeholder, and pending assets do not blur together.
-- When implementing Godot scenes, import large generated images with nearest-neighbor filtering and pixel-preserving settings.
+- Accepted for 0.1: use opening forest, hero, town girl, wooden club, and forest caterpillar as the visual baseline.
+- Accepted for 0.1: integrate character, NPC, weapon, and enemy as readable single-frame sprites before any animation work.
+- Accepted for 0.1: UI needs are health display for 10 HP, wooden club quick slot/equipment slot, dialogue box, minimal Enter/J key hints, and version-end message.
+- Later issue: crop/scale the hero, town girl, wooden club, and caterpillar for readable in-game size.
+- Later issue: clean up transparency or mask checkerboard backgrounds before final sprite integration.
+- Deferred: full walking animation, attack animation, portraits, expression variants, final music, full UI skin slicing, menu UI, map UI, quest log UI, and full inventory/equipment UI.
 
 ## Risks / Unknowns
-- Several generated PNGs visually show checkerboard backgrounds; verify alpha transparency before treating them as final transparent sprites.
-- Current character and enemy images are single-frame assets; movement, attack, hit, and death animations are not yet available.
-- The forest map is a full image, not a tilemap; collision and path blocking will need manual shapes or later tile conversion.
-- UI images are references only, not extracted production UI elements yet.
-- Some asset dimensions may be larger than the planned 24x32 / 32x32 sprite scale and may need consistent scaling/cropping.
+- The generated sprite files use alpha-capable PNG formats but currently appear fully opaque in sampled pixels; direct use may show checkerboard backgrounds in-game.
+- Current character and enemy images are single-frame and front-facing; they are acceptable for 0.1 readability but will not communicate movement direction or attack motion.
+- The forest map is a full image, not a TileMap; art can support 0.1, but collision precision and path readability depend on later manual setup.
+- UI references contain unrelated or malformed labels and watermark-like marks; use only their shapes, colors, and panel style as reference.
+- Large source dimensions may cause inconsistent scale unless later integration sets clear crop, pivot, and nearest-neighbor import rules.
 
 ## Next Recommended Tasks
-1. Create actual UI assets: dialogue box, interaction prompt, and health UI.
-2. Create or choose a simple town entrance / town square map for the end of version 0.1.
-3. Verify transparency and crop/scale the hero, sister, wooden club, caterpillar, and slime for Godot use.
-4. Define minimal animation needs: player idle/move, sister idle, enemy idle, enemy hit, wooden-club attack cue.
-5. Add basic sound cue requirements: forest ambience, footstep, pickup, dialogue blip, swing, hit, enemy defeat.
+1. Programmer: in a later implementation issue, crop/scale baseline sprites and verify they appear without checkerboard artifacts.
+2. Programmer: use the forest image as a whole background with manual collision and triggers; do not convert it to TileMap for 0.1.
+3. Art/UI/Audio: define simple production-ready HUD pieces only when a later issue asks for actual asset creation.
+4. QA: verify sprite readability, HP 10 UI readability, wooden club slot visibility, dialogue box readability, and whether hit/pickup cues are understandable without animation.
+5. Producer: review Issue #1 role outputs before allowing #2 to start.
 
 ## Carry Forward
-- Current final visual baseline is the Gemini-generated hero, sister, opening forest map, wooden club, caterpillar, and forest slime stored under `free-world/assets/`.
-- Earlier PixelLab protagonist candidates are not the protagonist direction; some may be treated only as future NPC candidate references if still available.
-- Keep version 0.1 art practical: readable single-frame assets and simple UI first, animation and polish second.
+- Current 0.1 presentation baseline is: opening forest background, hero, town girl, rough wooden club, and forest caterpillar.
+- The official first weapon term is wooden club. The official first enemy is forest caterpillar / larva-style monster.
+- UI reference images are style references only.
+- Keep version 0.1 practical: readable single-frame assets and minimal UI/feedback first, animation and final audio later.

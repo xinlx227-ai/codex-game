@@ -1,170 +1,180 @@
-# PRD: Version 0.1 Opening Route
+# PRD: Version 0.1 Opening Route Execution Baseline
 
 ## Problem Statement
 
-项目需要一个清晰、可执行、可交给不同 Agent 协作的 0.1 产品需求基准。
+Version 0.1 needs a clear execution baseline for a small role-based Godot team. The project has enough confirmed direction to build a playable opening route, but the previous PRD language could be misread as a single forest-map route. That caused issue planning to drift toward squeezing awakening, guidance, side branches, pickup, combat, town arrival, and ending into one forest background.
 
-目前项目已经确认了核心方向：这是一款 2D 像素俯视角动作 RPG 探索游戏，玩家是从异世界醒来的旅人，核心乐趣是探索陌生幻想世界并逐渐理解它。战斗、剧情、成长和 UI 都服务于探索体验。
-
-但项目也已经出现早期制作中常见的范围风险：
-
-- 长期愿景包含城镇、区域、王都、职业、魔王线和开放探索，容易过早膨胀。
-- 当前原型和文档之间存在部分不同步，例如玩家 HP、交互键、木棒命名、现有素材基准、QA 状态。
-- 已经有森林、角色、敌人、木棒和 UI 参考素材，但当前原型仍主要使用脚本绘制占位图。
-- 主负责人需要保持规划、布置、取舍和验收职能，具体程序、美术、UI、QA 执行应交给对应 Agent。
-
-因此，0.1 需要被定义为一个窄范围、可验收、可移交执行的开场路线，而不是一个完整 RPG。
+The actual version 0.1 flow is a three-scene opening chain: Awakening Forest, Tutorial Forest, and Town Arrival. The PRD must now make that structure explicit so the Producer can split issues correctly, specialist roles can work within their boundaries, and QA can test the route like a player.
 
 ## Solution
 
-0.1 版本交付一个 5-10 分钟的 Godot 可玩开场原型。
+Version 0.1 delivers a short, playable opening route that proves the game's exploration promise without becoming a full RPG slice.
 
-玩家从森林树下醒来，被本地镇上女孩发现并引导回镇上。过程中玩家会探索一小段森林主路，看到但不能进入岔路，检查少量环境物，获得一根粗糙旧木棒，击败第一只森林毛毛虫怪物，最后抵达镇口或镇广场。版本结束时，玩家应感到自己刚刚进入一个有人情、有规则、有危险和秘密的幻想世界，并想继续探索。
+The player begins in the Awakening Forest under a large tree. The player hears brief self-talk about being lost in an unfamiliar world. The Town Girl enters from the upper path, talks with the player, warns that the forest is dangerous, explains that she is out gathering herbs, and asks the player to return toward town with her. She then walks back toward the upper path and disappears at the scene exit. Only after this opening sequence does the player gain normal movement, with no combat, pickup, or broader interaction in the first scene.
 
-0.1 不证明项目已经是完整 RPG。0.1 只证明：
+The player follows the same upper path into the Tutorial Forest. This second scene contains the main tutorial content: visible side branches, path guidance, the Wooden Club pickup, the Forest Caterpillar teaching fight, and the return-to-town prompt. The Town Girl is present in the scene and functions as a local guide, not a combat helper.
 
-- 核心探索承诺成立。
-- 玩家移动、镜头、碰撞和交互能支撑俯视角探索。
-- NPC 软引导比硬教程更贴合项目气质。
-- 简单战斗能作为探索中的危险和成长验证。
-- 现有视觉素材能支撑一个更像游戏的早期原型。
-- 不做大系统也能形成完整小体验。
+After the tutorial is complete, the Town Girl waits by the correct route exit and transitions with the player into Town Arrival. In the town arrival scene, she heads into town first and asks the player to follow. The player can move in a small safe arrival area, and entering the town point triggers the version 0.1 ending prompt.
+
+The PRD remains the product baseline. GitHub issues remain the active execution briefs. Each issue should implement or validate one part of this scene chain instead of expanding into a full RPG system.
 
 ## User Stories
 
-1. As a player, I want to wake up under a tree in an unfamiliar forest, so that I immediately understand I am lost in a new world.
-2. As a player, I want the opening to begin with movement and observation instead of lore exposition, so that I can enter the world through play.
-3. As a player, I want to start with no original-world items, so that my vulnerability is clear.
-4. As a player, I want to meet a local town girl early, so that the world feels inhabited and warm.
-5. As a player, I want the town girl to guide me naturally, so that I know where to go without feeling pushed by a tutorial screen.
-6. As a player, I want the town girl to feel like a local person, so that she is not just a tutorial UI in character form.
-7. As a player, I want the town girl to warn me about danger without fighting for me, so that I still feel responsible for survival.
-8. As a player, I want to move with stable eight-direction control, so that exploration feels precise.
-9. As a player, I want movement to stop quickly when I release input, so that I can position myself near objects and enemies.
-10. As a player, I want the camera to follow reliably, so that I can read paths, hazards, NPCs, and enemies.
-11. As a player, I want the camera to show enough nearby environment, so that the forest feels explorable instead of cramped.
-12. As a player, I want to inspect a few environmental details, so that the forest has everyday life and mystery.
-13. As a player, I want the forest route to be short but believable, so that it feels like a real place rather than a tutorial corridor.
-14. As a player, I want to see side branches that I cannot enter yet, so that I understand the world can open later.
-15. As a player, I want the town girl to stop me from unsafe paths, so that boundaries feel story-driven.
-16. As a player, I want branch blocking to happen through dialogue or positioning, so that it feels softer than invisible walls.
-17. As a player, I want to receive a minimal Enter interaction hint, so that I understand how to inspect, talk, or pick up items.
-18. As a player, I do not want constant proximity prompts, so that the screen stays quiet and exploration feels natural.
-19. As a player, I want to find a rough wooden club before danger, so that the first weapon feels earned.
-20. As a player, I want picking up the wooden club to unlock attack, so that the pickup immediately changes what I can do.
-21. As a player, I want the wooden club to appear in a simple quick slot or equipment slot, so that I can see I have it.
-22. As a player, I want to press J to attack with the wooden club, so that combat has a clear first action.
-23. As a player, I want the attack to face my current direction, so that positioning matters.
-24. As a player, I want attack range and cooldown to be readable, so that combat does not feel random.
-25. As a player, I want the first enemy to be a slow forest caterpillar monster, so that the fight fits the forest and tutorial tone.
-26. As a player, I want the enemy to approach, pause, attack, and recover, so that I can learn its pattern.
-27. As a player, I want the first fight to be forgiving, so that I am taught rather than punished.
-28. As a player, I want 10 HP in 0.1, so that the first fight has room for mistakes.
-29. As a player, I want to see damage feedback, so that hits and mistakes are understandable.
-30. As a player, I want defeat to be gentle in 0.1, so that the prototype does not become blocked by a death system.
-31. As a player, I want dialogue to be advanced with Enter, so that interaction and conversation use a consistent key.
-32. As a player, I want dialogue to show who is speaking, so that story beats are clear.
-33. As a player, I want automatic dialogue triggers at important moments, so that the route can guide me without menus.
-34. As a player, I want the UI to show only what matters, so that the opening remains focused.
-35. As a player, I want health, wooden club state, dialogue, minimal hints, and version-end messaging, so that the 0.1 experience is readable.
-36. As a player, I do not want a full menu, inventory, map, quest log, skill tree, or settings flow in 0.1, so that the opening does not become overloaded.
-37. As a player, I want the existing forest art to appear in the prototype, so that the experience feels like a real game space.
-38. As a player, I want the hero and town girl art to appear in the prototype, so that characters feel concrete.
-39. As a player, I want the first enemy and wooden club art to appear in the prototype, so that combat objects are readable.
-40. As a player, I want the UI to follow the existing warm pixel RPG style, so that it feels consistent with the world.
-41. As the project owner, I want 0.1 to stay narrow, so that progress is visible and not swallowed by long-term RPG ambition.
-42. As the project owner, I want the main forest route to be playable before large systems, so that the core promise is tested early.
-43. As the project owner, I want side branches visible but closed, so that future expansion is implied without being built now.
-44. As the project owner, I want existing assets treated as the 0.1 visual baseline, so that execution Agents stop debating first-pass style.
-45. As the project owner, I want UI gaps explicitly called out, so that missing art can be requested instead of guessed around.
-46. As the project owner, I want implementation delegated to specialist Agents, so that the producer remains focused on planning and review.
-47. As the project owner, I want stale role notes refreshed before delegation, so that Agents do not act on outdated state.
-48. As a Programmer Agent, I want the 0.1 scope to be explicit, so that I do not accidentally build full RPG systems.
-49. As a Programmer Agent, I want a single high-level playable route as the integration seam, so that I can verify behavior through the player experience.
-50. As a Programmer Agent, I want current confirmed inputs and rules listed, so that player HP, interaction, naming, and combat behavior are not ambiguous.
-51. As an Art/UI/Audio Agent, I want to know which existing assets are baseline, so that I can prepare only the missing pieces.
-52. As an Art/UI/Audio Agent, I want to know UI priorities, so that I do not spend time on menus, maps, or inventory panels.
-53. As a Gameplay Designer Agent, I want first-combat tuning boundaries, so that the fight teaches without punishing.
-54. As a QA Agent, I want a route-level acceptance test, so that I can test the prototype like a player instead of only checking scripts.
+1. As a player, I want to start under a large tree in an unfamiliar forest, so that I immediately understand I am lost.
+2. As a player, I want the opening to begin from an in-world situation, so that the game feels like a story I am entering rather than a menu.
+3. As a player, I want brief self-talk at the start, so that I understand the protagonist is confused without receiving heavy lore.
+4. As a player, I want the self-talk to avoid explaining the crossing mechanism, so that the mystery remains open.
+5. As a player, I want to meet the Town Girl early, so that the world feels inhabited and warm.
+6. As a player, I want the Town Girl to enter from the visible upper path, so that her arrival feels connected to the map.
+7. As a player, I want the Town Girl to walk to my side before talking, so that she feels like a character in the world.
+8. As a player, I want the Town Girl to ask why I am there, so that the first conversation reacts to the player's strange situation.
+9. As a player, I want the Town Girl to warn that the forest is dangerous, so that returning toward town feels motivated.
+10. As a player, I want the Town Girl to mention a simple local reason such as gathering herbs, so that she feels grounded.
+11. As a player, I want the Town Girl to ask me to return with her, so that the first objective is clear without a quest log.
+12. As a player, I want the Town Girl to leave through the upper path after the opening conversation, so that I know where to follow.
+13. As a player, I want normal movement to unlock after the opening conversation, so that the first interactive action is clear.
+14. As a player, I want the first scene to allow only movement after the opening, so that I am not distracted by combat or item systems too early.
+15. As a player, I want to move to the upper path exit myself, so that the transition to the next scene feels earned.
+16. As a player, I want the Tutorial Forest to be a separate scene, so that the combat and item tutorial has enough room.
+17. As a player, I want the Tutorial Forest to show visible side branches, so that the world feels larger than the tutorial path.
+18. As a player, I want side branches to be closed in version 0.1, so that I understand there is future exploration without leaving the route.
+19. As a player, I want side-branch blocking to feel story-driven or map-driven, so that boundaries do not feel like arbitrary invisible walls.
+20. As a player, I want the Town Girl to stay local and helpful, so that she guides without becoming a UI marker.
+21. As a player, I want the Town Girl not to fight for me, so that danger remains my responsibility.
+22. As a player, I want to find a rough Wooden Club before danger, so that the first weapon feels earned in the forest.
+23. As a player, I want picking up the Wooden Club to change what I can do, so that interaction has visible consequence.
+24. As a player, I want the Wooden Club to appear in a minimal quick slot or equipment display, so that I know I have it.
+25. As a player, I want Enter to advance dialogue and confirm interactions, so that the input language is consistent.
+26. As a player, I want J to attack only after I have the Wooden Club, so that combat unlocks at the right moment.
+27. As a player, I want the player to have 10 HP in version 0.1, so that the first fight allows mistakes.
+28. As a player, I want the first enemy to be a Forest Caterpillar, so that the fight fits the forest tone.
+29. As a player, I want the Forest Caterpillar to move slowly and telegraph attacks, so that I can learn timing.
+30. As a player, I want the first fight to teach approach, attack, damage, and recovery, so that combat feels readable.
+31. As a player, I want the first fight to be forgiving, so that the prototype teaches instead of blocking progress.
+32. As a player, I want reaching 0 HP to recover gently, so that the route does not hard-lock.
+33. As a player, I want damage and hit feedback, so that I understand what happened in combat.
+34. As a player, I want the Town Girl to trigger return-to-town dialogue after the tutorial, so that I know the next goal.
+35. As a player, I want the Town Girl to wait near the correct exit, so that the route direction is clear.
+36. As a player, I want the Town Arrival scene to be separate from the forest scenes, so that reaching town feels like progress.
+37. As a player, I want the Town Girl to enter town first, so that she remains part of the route conclusion.
+38. As a player, I want a small moment of free movement before the end prompt, so that town arrival feels interactive.
+39. As a player, I want entering the town point to trigger the version 0.1 ending prompt, so that the prototype has a clear end.
+40. As a player, I want the UI to stay minimal, so that the opening route remains focused.
+41. As a player, I want dialogue to show the speaker, so that conversations are easy to follow.
+42. As a player, I want no constant proximity prompts during normal exploration, so that the screen stays quiet.
+43. As a player, I want necessary hints to appear only at relevant moments, so that controls are taught without clutter.
+44. As a player, I want existing character, item, enemy, and UI style baselines to appear where available, so that the prototype feels like a real game.
+45. As the project owner, I want the PRD to define the scene chain clearly, so that issue planning does not drift back into a single-map route.
+46. As the project owner, I want missing scene backgrounds to be owned by Art / UI / Audio, so that implementation does not silently replace them with permanent programmer placeholders.
+47. As the project owner, I want version 0.1 to stay narrow, so that progress remains visible.
+48. As the Producer, I want each issue to map to a scene contract or route capability, so that specialist agents can work independently.
+49. As the Producer, I want to decide gates between issues, so that one incomplete phase does not leak into the next.
+50. As an Art / UI / Audio Agent, I want to know which scenes need backgrounds and visual baselines, so that I can prepare only the necessary assets.
+51. As a Gameplay Designer Agent, I want scene-specific pacing boundaries, so that tutorial content lands in the correct scene.
+52. As a Programmer Agent, I want clear scene start and end conditions, so that implementation can verify transitions without guessing story intent.
+53. As a QA Agent, I want a route-level acceptance path, so that I can test the prototype like a first-time player.
+54. As all roles, we want out-of-scope systems listed clearly, so that version 0.1 does not expand into a full RPG slice.
 
 ## Implementation Decisions
 
-- The game is a 2D pixel top-down action RPG exploration game.
-- The highest product promise is exploration of an unfamiliar fantasy world. Combat, story, UI, and growth systems serve that promise.
 - Version 0.1 is one complete opening route, not a full RPG slice.
-- Version 0.1 starts with the player waking under a forest tree and ends when the player reaches the town square or first safe town arrival point.
-- The first NPC is a local town girl. She is a warm local anchor and guide, not a combat mentor, mysterious lore explainer, permanent navigation arrow, or forced romance route.
-- The opening only communicates strangeness, vulnerability, lack of equipment, and immediate survival. It does not explain the crossing mechanism, original-world backstory, god/summoner setup, hero destiny, Demon King plot, or capital storyline.
-- The forest route is functionally linear but should feel like a real forest edge. Side branches should be visible but blocked during 0.1.
-- Side branches are blocked by NPC guidance, story reasons, and map layout rather than by unexplained invisible walls whenever possible.
-- The existing opening forest image is the 0.1 map visual baseline.
-- For 0.1, the forest image should be used as a whole background image with manually placed collision, triggers, interactables, character spawn points, enemy placement, and route boundaries.
-- The forest should not be converted into a full TileMap in 0.1.
-- The project should not build a map editor workflow in 0.1.
-- The existing hero and town girl images are the 0.1 character visual baseline.
-- Characters are integrated as single-frame sprites first. Full walking animation, attack animation, expression variants, and portrait systems are deferred.
-- The existing wooden club image is the 0.1 first-weapon visual baseline.
-- The first weapon is officially a rough wooden club, not a fresh wooden stick.
-- The wooden club is an abandoned or rough forest object that gives the player reach without making them feel equipped like a trained warrior.
-- The existing forest caterpillar image is the 0.1 first-enemy visual baseline.
-- The first enemy is a forest caterpillar or larva-style monster. The forest slime remains a reserve weak enemy and is not part of the 0.1 main route.
-- Player movement uses keyboard controls with stable eight-direction movement.
-- Movement should be controlled, not slippery, with no noticeable inertia.
-- The camera should follow the player reliably with light smoothing if it does not harm readability.
-- Interaction uses Enter as the main confirm key.
-- Constant proximity prompts are not part of 0.1. Teaching should happen through brief tutorial text or dialogue at relevant moments.
-- Dialogue uses a simple dialogue box with speaker name and text progression through Enter.
-- Dialogue supports NPC conversation, automatic trigger dialogue, branch-stop dialogue, and route-completion dialogue.
-- Dialogue does not support branching choices, affection systems, portrait cut-ins, localization, or complex narrative tooling in 0.1.
-- The player has 10 HP in 0.1.
-- 0.1 includes health and damage feedback, but not a full death system.
-- If the player reaches 0 HP, the prototype may reset the player to a nearby safe point or battle start area with a simple guidance line.
-- The first combat uses only the wooden club basic attack.
-- Attack input is J.
-- The attack is directional based on the player's current facing.
-- The attack should be short range, readable, and have a modest cooldown.
-- The first enemy has 3 HP or equivalent to three wooden club hits.
-- The first enemy moves at roughly 40%-55% of player speed.
-- The first enemy attacks with approach, wind-up, strike, and recovery.
-- Enemy attack damage is 1.
-- The first fight is designed to teach timing and confidence, not to block progress.
-- 0.1 includes a simple quick slot or equipment display that shows the wooden club after pickup.
-- 0.1 does not include a full inventory, drag-and-drop equipment, item categories, item stacks, shops, materials, or multiple weapon switching.
-- 0.1 UI includes health display, wooden club quick slot or equipment slot, dialogue box, minimal key prompts, and version-end message.
-- 0.1 UI excludes main menu, pause menu, inventory screen, equipment details, map, quest log, settings, skill bar, experience bar, and currency UI.
-- Existing UI reference images are style baselines, not a requirement to perfectly cut and reproduce every reference element.
-- The project brain / producer role owns scope, milestones, task briefs, acceptance criteria, and review standards.
-- Programmer, Art/UI/Audio, Gameplay Designer, and QA work can be delegated to specialist Agents.
-- The producer should not act as default programmer, artist, UI implementer, or QA executor unless explicitly asked.
-- The next execution step should synchronize confirmed rules and visual assets into the current prototype before adding any new systems.
-- Stale role-status notes must be refreshed before delegation to avoid Agents acting on outdated assumptions.
+- The opening route is a three-scene chain: Awakening Forest, Tutorial Forest, and Town Arrival.
+- The existing `opening_forest.png` asset is the Awakening Forest visual baseline.
+- The Tutorial Forest and Town Arrival require separate scene backgrounds. These missing backgrounds are Art / UI / Audio responsibilities, either provided by the project owner or produced by that role.
+- The Producer owns scope, issue gates, acceptance criteria, and cross-role coordination.
+- Specialist agents execute only their issue-assigned role sections.
+- GitHub issues are the active task briefs. The PRD is the durable product baseline.
+
+### Scene Contract: Awakening Forest
+
+- Start state: the player stands under the large tree in the Awakening Forest.
+- The player begins with no original-world items and no combat ability.
+- Opening self-talk triggers automatically before normal movement.
+- The self-talk communicates confusion, unfamiliarity, and vulnerability, but not the crossing mechanism or long-term plot.
+- The Town Girl enters from the upper path, walks to the player, and starts the opening conversation.
+- The opening conversation establishes that the forest is dangerous, that the Town Girl is a local person out gathering herbs or doing a similar errand, and that she wants the player to return toward town with her.
+- After the conversation, the Town Girl walks back toward the upper path and disappears at the scene edge.
+- Normal player movement unlocks after the Town Girl leaves.
+- The player can only move in this scene after the opening sequence. Wooden Club pickup, side-branch tutorial, combat, and broader interaction belong later.
+- End condition: the player reaches the upper path exit and transitions to the Tutorial Forest.
+
+### Scene Contract: Tutorial Forest
+
+- Start state: the player enters from the Awakening Forest route exit.
+- The Town Girl is present in the scene as a guide, not a combat helper.
+- The scene includes visible side branches or path cues that imply future exploration.
+- Version 0.1 side branches are closed through dialogue, positioning, story reason, or map layout.
+- The Wooden Club pickup happens in this scene before the first enemy danger.
+- Picking up the Wooden Club unlocks J attack and updates the minimal quick slot or equipment display.
+- The player has 10 HP for the first fight.
+- The first enemy is the Forest Caterpillar.
+- The Forest Caterpillar teaches a simple readable combat loop: approach, wind-up, attack, recovery, and defeat.
+- The first fight should be forgiving. Defeat should use Gentle Failure Recovery instead of a hard game-over.
+- After the tutorial is complete, the Town Girl triggers or participates in return-to-town guidance.
+- End condition: the Town Girl waits near the correct exit, and the player reaches that exit to transition to Town Arrival.
+
+### Scene Contract: Town Arrival
+
+- Start state: the player and Town Girl arrive near the town entrance or first safe town point.
+- The Town Girl speaks briefly, heads into town first, and disappears or becomes unavailable beyond the version 0.1 boundary.
+- The player can move in a small safe arrival area.
+- Entering the town point triggers the version 0.1 ending prompt.
+- The scene is a safe landing point, not full town exploration.
+- End condition: the version 0.1 ending prompt is shown.
+
+### Input, Dialogue, UI, And Combat Rules
+
+- Movement uses stable eight-direction keyboard control.
+- Movement should stop quickly when input is released.
+- The camera follows the player reliably and keeps route-relevant information readable.
+- Enter is the main confirm key for dialogue advancement and interaction confirmation.
+- J is the Wooden Club attack key.
+- The player cannot use J attack before obtaining the Wooden Club.
+- Dialogue uses a simple dialogue box with speaker name and Enter progression.
+- Dialogue supports automatic opening self-talk, Town Girl dialogue, branch-stop lines, tutorial guidance, return-to-town guidance, and town-arrival conclusion.
+- Dialogue does not support branching choices, affection systems, portrait cut-ins, localization, or complex narrative tooling in version 0.1.
+- Constant proximity prompts are not part of normal exploration in version 0.1.
+- Minimal hints may appear at relevant moments to teach Enter, pickup, J attack, and route completion.
+- Version 0.1 UI includes health display, Wooden Club quick slot or equipment display, dialogue box, minimal key hints, and version-end message.
+- Version 0.1 UI excludes main menu, pause menu, full inventory, equipment details, map, quest log, settings, skill bar, experience bar, and currency UI.
+- Existing UI references are style baselines, not a requirement to reproduce every reference element exactly.
+
+### Role Responsibilities
+
+- Producer: maintain PRD baseline, split issues, set acceptance criteria, review specialist output, and decide whether to move to the next issue.
+- Art / UI / Audio: prepare or confirm scene backgrounds, character sprite baselines, item and enemy visuals, UI visual treatment, readable scale, transparency, and style consistency.
+- Gameplay Designer: define pacing, route teaching order, combat feel, failure recovery, side-branch blocking rules, and tutorial dialogue intent.
+- Programmer: implement scene flow, state gating, movement, collision, triggers, dialogue control, interaction, combat, UI wiring, asset integration, and technical validation.
+- QA: test the full route and each scene contract from a player's perspective, report reproduction steps and severity, and protect scope.
 
 ## Testing Decisions
 
-- The highest-value test seam for 0.1 is the complete playable route from forest awakening to town arrival.
-- Tests should focus on external player-visible behavior rather than implementation details.
-- A good 0.1 test proves that a player can complete the route without developer knowledge.
-- QA should test the route in Godot through normal play, not by inspecting scripts alone.
-- The main acceptance path is: wake under tree, meet town girl, explore main forest route, attempt or observe blocked side branches, receive danger cue, pick up wooden club, defeat caterpillar, reach town arrival, see 0.1 completion message.
+- The highest-value test seam is the full playable route from Awakening Forest start to the version 0.1 ending prompt.
+- Tests should prioritize external player-visible behavior over implementation details.
+- A successful route test proves that a first-time player can complete the route without developer knowledge.
+- QA should test through normal play in Godot whenever possible.
+- Scene-contract testing should verify each scene's start state, required beats, end condition, and out-of-scope exclusions.
+- Awakening Forest testing should verify tree start, self-talk, Town Girl entrance, opening conversation, Town Girl exit, movement unlock, no combat or pickup, and transition to Tutorial Forest.
+- Tutorial Forest testing should verify side-branch cues, branch blocking, Wooden Club pickup, quick slot or equipment update, J attack unlock, 10 HP, Forest Caterpillar fight, damage feedback, Gentle Failure Recovery, return-to-town guidance, Town Girl waiting, and transition to Town Arrival.
+- Town Arrival testing should verify Town Girl arrival dialogue, Town Girl entering town first, safe player movement, town point trigger, and version 0.1 ending prompt.
 - Movement testing should verify eight-direction movement, quick stop, diagonal normalization, collision sliding, and camera framing.
-- Map testing should verify that the forest background, collision shapes, side boundaries, interactables, enemy placement, and exit trigger match the intended route.
-- Interaction testing should verify that Enter triggers inspection, pickup, dialogue advance, and NPC/trigger dialogue where expected.
-- Prompt testing should verify that there is no constant proximity prompt in normal exploration, while necessary tutorial hints still appear.
-- Dialogue testing should verify speaker clarity, Enter progression, automatic trigger lines, branch-stop lines, first-combat guidance, and town-arrival conclusion.
-- Combat testing should verify wooden club pickup, J attack, directional attack, cooldown, hit feedback, enemy damage, enemy wind-up, player damage, player HP 10, invulnerability or damage spacing, enemy defeat, and route unblock after victory.
-- Failure testing should verify that reaching 0 HP does not hard-lock the prototype.
-- UI testing should verify health display, wooden club quick slot/equipment display, dialogue box readability, minimal key hints, and version-end message.
-- Visual integration testing should verify that existing forest, hero, town girl, wooden club, and caterpillar assets appear at readable scale.
-- Regression testing should verify that visual replacement does not break the previously playable route.
-- Scope testing should verify that no out-of-scope systems are accidentally introduced as part of 0.1.
+- Interaction testing should verify Enter for dialogue advancement and interaction confirmation.
+- Prompt testing should verify that normal exploration does not show constant proximity prompts while necessary tutorial hints still appear at relevant moments.
+- Visual integration testing should verify that the Awakening Forest background, hero, Town Girl, Wooden Club, Forest Caterpillar, and required UI elements appear at readable scale.
+- Scope testing should verify that no full RPG systems are introduced as part of version 0.1.
+- Regression testing should verify that asset replacement or scene splitting does not break the route.
 
 ## Out of Scope
 
-- Full job/class system.
-- Skill tree.
+- Awakening animation for the player.
+- Full walking animation sets.
+- Attack animation sets.
+- Character expression variants.
+- Dialogue portraits.
+- Branching dialogue choices.
+- Affection, relationship, or romance systems.
 - Full inventory.
-- Equipment management.
-- Drag-and-drop item UI.
+- Drag-and-drop equipment.
 - Multiple weapons.
 - Weapon durability.
 - Consumables, shops, materials, or currency.
@@ -174,39 +184,32 @@
 - Quest log.
 - Map screen.
 - Experience bar.
+- Skill tree.
+- Job or class system.
 - Save/load system.
 - Full death screen or game-over flow.
-- Advanced enemy variety.
-- Random spawning.
-- Second enemy in the main 0.1 route.
+- Second enemy in the main version 0.1 route.
 - Bosses.
 - Dash, roll, stamina, parry, counter, combo, or charged attack.
-- Large open world.
+- Random spawning.
+- Full town exploration.
+- Full town NPC schedule or economy.
 - Capital city.
 - Demon King quest implementation.
 - Original-world flashbacks.
 - God, summoner, chosen hero, or crossing-mechanism exposition.
-- Full town exploration.
-- Full town NPC schedule or economy.
 - Complete TileMap conversion.
 - Map editor tooling.
-- Full walking animation set.
-- Attack animation set.
-- Character expression variants.
-- Dialogue portraits.
 - Final polished art.
 - Final music.
 - Localization.
 
 ## Further Notes
 
-- The 0.1 experience should feel like the first page of a larger travel adventure, not a mechanical test room.
-- The town arrival should be a safe landing point, not a major climax.
-- The ending should lightly suggest town life, human relationships, and forest mystery, but should not open the full main plot.
-- The forest should mix everyday elements and mystery elements: town path, herbs, berries, firewood, signpost, broken stone tablet, glowing moss, unusual marks, and visible side routes.
-- The town girl should remain grounded and local. Her long-term role can grow, but 0.1 should not reveal special identity or heavy destiny.
-- The wooden club pickup is the first clear proof that interaction changes player capability.
-- The first caterpillar fight is a teaching encounter, not a skill check.
-- UI gaps should be raised by the producer as explicit requirements. Current likely UI needs are a usable HP display for 10 HP, a simple wooden club quick slot or equipment slot, a readable dialogue box, minimal key-hint treatment, and a version-end message style.
-- If execution Agents need more detail, they should request it from the producer as task-specific clarification rather than expanding scope independently.
-- Since no issue tracker configuration is currently present in the project context, this PRD is published as a local project document instead of an issue with a `ready-for-agent` label.
+- Version 0.1 should feel like the first page of a larger travel adventure, not a mechanical test room.
+- The Town Girl should remain grounded and local. Her long-term role can grow later, but version 0.1 should not reveal special identity or heavy destiny.
+- The opening only needs to communicate strangeness, vulnerability, immediate danger, and a warm local guide.
+- The Tutorial Forest carries the first real gameplay teaching load. Do not move Wooden Club pickup, side branches, or first combat back into the Awakening Forest.
+- Town Arrival should feel like a safe landing point, not a major climax.
+- Issue planning should follow the scene chain and role boundaries in this PRD.
+- If an execution issue conflicts with this PRD, the Producer should rewrite the issue before assigning specialist work.
