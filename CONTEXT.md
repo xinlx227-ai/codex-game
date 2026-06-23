@@ -21,6 +21,12 @@ The local guide who finds the player, anchors the world emotionally, warns about
 ## Side Branch
 A visible but unavailable path in the Tutorial Forest that suggests future exploration while remaining closed during version 0.1.
 
+## Combat Gate
+The Tutorial Forest rule where the living Forest Caterpillar blocks progress on the main route until defeated.
+
+## Post-Fight Side Branch Stop
+The version 0.1 branch-blocking moment that can appear only after the Forest Caterpillar is defeated, when the player tries to leave the intended route.
+
 ## Wooden Club
 The official first weapon for version 0.1: a rough forest object that gives the player basic reach without making them feel like a trained warrior.
 

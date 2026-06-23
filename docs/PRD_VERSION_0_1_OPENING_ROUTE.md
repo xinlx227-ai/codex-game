@@ -12,7 +12,9 @@ Version 0.1 delivers a short, playable opening route that proves the game's expl
 
 The player begins in the Awakening Forest under a large tree. The player hears brief self-talk about being lost in an unfamiliar world. The Town Girl enters from the upper path, talks with the player, warns that the forest is dangerous, explains that she is out gathering herbs, and asks the player to return toward town with her. She then walks back toward the upper path and disappears at the scene exit. Only after this opening sequence does the player gain normal movement, with no combat, pickup, or broader interaction in the first scene.
 
-The player follows the same upper path into the Tutorial Forest. This second scene contains the main tutorial content: visible side branches, path guidance, the Wooden Club pickup, the Forest Caterpillar teaching fight, and the return-to-town prompt. The Town Girl is present in the scene and functions as a local guide, not a combat helper.
+The player follows the same upper path into the Tutorial Forest. This second scene contains the main tutorial content: visible side branches, path guidance, the Wooden Club pickup, the Forest Caterpillar teaching fight, post-fight side-branch blocking, and the return-to-town prompt. The Town Girl is present in the scene and functions as a local guide, not a combat helper.
+
+The Forest Caterpillar is a main-route combat gate, not an optional side encounter. While it is alive, the player cannot enter other areas of the tutorial space; the route should either stay quiet or use a brief Town Girl safety line such as not leaving her alone in the forest. Only after the Forest Caterpillar is defeated should side-branch prompts appear when the player tries to enter other closed paths.
 
 After the tutorial is complete, the Town Girl waits by the correct route exit and transitions with the player into Town Arrival. In the town arrival scene, she heads into town first and asks the player to follow. The player can move in a small safe arrival area, and entering the town point triggers the version 0.1 ending prompt.
 
@@ -37,8 +39,8 @@ The PRD remains the product baseline. GitHub issues remain the active execution 
 15. As a player, I want to move to the upper path exit myself, so that the transition to the next scene feels earned.
 16. As a player, I want the Tutorial Forest to be a separate scene, so that the combat and item tutorial has enough room.
 17. As a player, I want the Tutorial Forest to show visible side branches, so that the world feels larger than the tutorial path.
-18. As a player, I want side branches to be closed in version 0.1, so that I understand there is future exploration without leaving the route.
-19. As a player, I want side-branch blocking to feel story-driven or map-driven, so that boundaries do not feel like arbitrary invisible walls.
+18. As a player, I want the Forest Caterpillar to block the main passage until defeated, so that the first fight clearly owns the tutorial gate.
+19. As a player, I want side-branch prompts to appear after the first fight when I try to leave the route, so that future exploration is teased without interrupting the combat lesson.
 20. As a player, I want the Town Girl to stay local and helpful, so that she guides without becoming a UI marker.
 21. As a player, I want the Town Girl not to fight for me, so that danger remains my responsibility.
 22. As a player, I want to find a rough Wooden Club before danger, so that the first weapon feels earned in the forest.
@@ -103,13 +105,15 @@ The PRD remains the product baseline. GitHub issues remain the active execution 
 - Start state: the player enters from the Awakening Forest route exit.
 - The Town Girl is present in the scene as a guide, not a combat helper.
 - The scene includes visible side branches or path cues that imply future exploration.
-- Version 0.1 side branches are closed through dialogue, positioning, story reason, or map layout.
 - The Wooden Club pickup happens in this scene before the first enemy danger.
 - Picking up the Wooden Club unlocks J attack and updates the minimal quick slot or equipment display.
 - The player has 10 HP for the first fight.
-- The first enemy is the Forest Caterpillar.
+- The first enemy is the Forest Caterpillar, positioned as a main-route combat gate rather than an optional side encounter.
+- While the Forest Caterpillar is alive, the player cannot enter other areas of the tutorial space. This block may be silent or use a brief Town Girl safety line, but it should not be treated as the normal side-branch prompt.
 - The Forest Caterpillar teaches a simple readable combat loop: approach, wind-up, attack, recovery, and defeat.
 - The first fight should be forgiving. Defeat should use Gentle Failure Recovery instead of a hard game-over.
+- After the Forest Caterpillar is defeated, attempts to enter closed side branches can trigger the normal version 0.1 branch-stop prompt.
+- Version 0.1 side branches remain closed after the fight through dialogue, positioning, story reason, or map layout.
 - After the tutorial is complete, the Town Girl triggers or participates in return-to-town guidance.
 - End condition: the Town Girl waits near the correct exit, and the player reaches that exit to transition to Town Arrival.
 
@@ -132,6 +136,7 @@ The PRD remains the product baseline. GitHub issues remain the active execution 
 - The player cannot use J attack before obtaining the Wooden Club.
 - Dialogue uses a simple dialogue box with speaker name and Enter progression.
 - Dialogue supports automatic opening self-talk, Town Girl dialogue, branch-stop lines, tutorial guidance, return-to-town guidance, and town-arrival conclusion.
+- Branch-stop lines should not compete with the combat gate. Before the Forest Caterpillar is defeated, the player is kept in the teaching space by the living monster or a brief Town Girl safety line; after it is defeated, branch-stop lines may appear when the player tries to enter closed side branches.
 - Dialogue does not support branching choices, affection systems, portrait cut-ins, localization, or complex narrative tooling in version 0.1.
 - Constant proximity prompts are not part of normal exploration in version 0.1.
 - Minimal hints may appear at relevant moments to teach Enter, pickup, J attack, and route completion.
@@ -155,7 +160,7 @@ The PRD remains the product baseline. GitHub issues remain the active execution 
 - QA should test through normal play in Godot whenever possible.
 - Scene-contract testing should verify each scene's start state, required beats, end condition, and out-of-scope exclusions.
 - Awakening Forest testing should verify tree start, self-talk, Town Girl entrance, opening conversation, Town Girl exit, movement unlock, no combat or pickup, and transition to Tutorial Forest.
-- Tutorial Forest testing should verify side-branch cues, branch blocking, Wooden Club pickup, quick slot or equipment update, J attack unlock, 10 HP, Forest Caterpillar fight, damage feedback, Gentle Failure Recovery, return-to-town guidance, Town Girl waiting, and transition to Town Arrival.
+- Tutorial Forest testing should verify side-branch cues, Wooden Club pickup, quick slot or equipment update, J attack unlock, 10 HP, the Forest Caterpillar as a main-route combat gate, no premature normal branch-stop prompt while the caterpillar is alive, Forest Caterpillar defeat, damage feedback, Gentle Failure Recovery, post-fight side-branch blocking, return-to-town guidance, Town Girl waiting, and transition to Town Arrival.
 - Town Arrival testing should verify Town Girl arrival dialogue, Town Girl entering town first, safe player movement, town point trigger, and version 0.1 ending prompt.
 - Movement testing should verify eight-direction movement, quick stop, diagonal normalization, collision sliding, and camera framing.
 - Interaction testing should verify Enter for dialogue advancement and interaction confirmation.
@@ -210,6 +215,8 @@ The PRD remains the product baseline. GitHub issues remain the active execution 
 - The Town Girl should remain grounded and local. Her long-term role can grow later, but version 0.1 should not reveal special identity or heavy destiny.
 - The opening only needs to communicate strangeness, vulnerability, immediate danger, and a warm local guide.
 - The Tutorial Forest carries the first real gameplay teaching load. Do not move Wooden Club pickup, side branches, or first combat back into the Awakening Forest.
+- Do not use normal side-branch prompts as the primary blocker before the Forest Caterpillar is defeated. The living Forest Caterpillar owns the pre-fight gate on the main route.
+- After the Forest Caterpillar is defeated, side-branch prompts can redirect the player if they try to leave the intended route.
 - Town Arrival should feel like a safe landing point, not a major climax.
 - Issue planning should follow the scene chain and role boundaries in this PRD.
 - If an execution issue conflicts with this PRD, the Producer should rewrite the issue before assigning specialist work.
