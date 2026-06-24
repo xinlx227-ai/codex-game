@@ -37,6 +37,14 @@ Ready for specialist execution.
 Issue #2 may start. Issue #2 must follow the rebuilt three-scene PRD and must
 not treat `opening_forest.png` as the full version 0.1 route.
 
+New Art / UI / Audio assets are saved but not integrated. For #2, only the
+1254x1254 `opening_forest.png` Awakening Forest background and opening
+dialogue/Enter UI slices may be used without opening a later gate.
+
+Hero and Town Girl grids belong to #3. Forest route-variant maps belong to #4.
+Wooden Club, HP, J attack, and combat UI belong to #5/#6. The battle tutorial
+background belongs to #6. The version-end panel belongs to #7.
+
 ## Active Risks
 
 - Tutorial Forest background is not yet confirmed.
@@ -45,6 +53,10 @@ not treat `opening_forest.png` as the full version 0.1 route.
   assumptions.
 - Role status files can drift if specialist agents do not refresh them when
   starting their issue.
+- Programmer role status still references removed `hero.png` / `sister.png`
+  and stale forest-background assumptions.
+- Saved art/UI assets can accidentally pull later issue scope into #2 unless
+  Producer keeps the gate boundary strict.
 - Scope can still expand into full RPG systems unless Producer gates remain
   strict.
 
