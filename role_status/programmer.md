@@ -15,52 +15,44 @@ Implementation owner and technical integrator for the Godot prototype.
 - Producing final art, audio, publishing, or monetization decisions.
 
 ## Current Focus
-- Complete GitHub issue #1 programmer scope: audit the current technical baseline and refresh this role state.
-- Do not implement issue #2 forest-background/collision work or later gameplay changes during issue #1.
+- Complete GitHub issue #2 Programmer scope: Awakening Forest opening playable slice.
+- Keep Issue #2 limited to the first scene: no Wooden Club, combat, HP tuning, side branches, Tutorial Forest content, or Town Arrival.
 
 ## Latest Work / Findings
-- Active issue: GitHub issue #1.
-- Required Programmer input files exist:
-  - `free-world/scenes/main/prototype_main.tscn`
-  - `free-world/scripts/core/prototype_main.gd`
-  - `free-world/scripts/player/player_controller.gd`
-  - `free-world/scripts/ui/prototype_hud.gd`
-  - `free-world/scripts/interaction/prototype_interactable.gd`
-  - `free-world/scripts/enemies/forest_larva.gd`
-- Current project main scene is `res://scenes/main/prototype_main.tscn`.
-- Current prototype is ahead of the original empty-scene state, but behind the confirmed issue #1 baseline in terminology and rules.
-- Confirmed conflicts with the issue #1 / PRD baseline:
-  - Player max HP is still `5`, but the baseline is `10`.
-  - Interaction and dialogue currently accept `E` and `Enter`; the baseline is `Enter`.
-  - Attack currently accepts `Space` and `J`; the baseline is `J`.
-  - First weapon code and text still use `wooden_stick`, `Wooden Stick`, and "stick"; the baseline term is wooden club.
-  - Normal exploration still shows proximity prompts through `show_prompt`, but the baseline says no constant proximity prompts.
-  - The prototype still uses script-drawn placeholders instead of the baseline forest, hero, sister, wooden club, and caterpillar images.
-- Non-conflicting current baseline:
-  - The first enemy script is a larva/caterpillar-style enemy with idle, chase, wind-up, recovery, and defeat states.
-  - The enemy has 3 HP and 1 damage, matching the intended teaching-fight direction.
-  - The current route includes branch-stop triggers and a town-arrival completion trigger.
+- Active issue: GitHub issue #2.
+- `free-world/scripts/core/prototype_main.gd` now runs the Awakening Forest opening slice only.
+- The main scene still uses `res://scenes/main/prototype_main.tscn`.
+- The Awakening Forest background is loaded from `free-world/assets/maps/forest/opening_forest.png`.
+- Player starts under the large-tree guidance point around `(525, 825)`.
+- Opening flow implemented:
+  - automatic Traveler self-talk before control;
+  - Town Girl enters from upper path;
+  - opening conversation advances with Enter and includes speaker names;
+  - Town Girl exits back through upper path and disappears;
+  - normal movement unlocks after she leaves;
+  - upper-path trigger locks movement and shows a Tutorial Forest route-handoff placeholder.
+- `free-world/scripts/player/player_controller.gd` now has `attack_enabled` so Issue #2 can suppress attack input without changing later combat code.
+- `free-world/scripts/ui/prototype_hud.gd` now has `set_opening_mode()` so Issue #2 can hide HP/weapon UI and use an Enter-only dialogue hint.
+- Verified with Godot headless startup and `--check-only` on all 7 GDScript files.
 
 ## Proposed Changes
-- Issue #2 should integrate `free-world/assets/maps/forest/opening_forest.png` as the whole-route background and place manual collision/blockers over it.
-- Issue #3 should replace script-drawn player and town girl visuals with `hero.png` and `sister.png`.
-- Issue #4 should narrow interaction/dialogue to `Enter`, remove constant proximity prompts, and keep only minimal contextual teaching.
-- Issue #5 should rename and wire the weapon as wooden club, use `wooden_club.png`, and show a minimal equipped/quick-slot state.
-- Issue #6 should set player HP to 10, narrow attack input to `J`, and verify the caterpillar teaching fight and 0 HP recovery.
-- Issue #7 should keep the existing town-arrival completion gate but update the ending copy to the final PRD tone.
+- Issue #3 should own hero/Town Girl sprite integration and can replace the current script-drawn placeholders.
+- Issue #3 or #4 should decide whether to split `prototype_main.gd` into named scene controllers before adding Tutorial Forest.
+- Issue #4 should extend interaction/Enter logic only after the Awakening Forest handoff is accepted.
+- Issue #5/#6 should reintroduce Wooden Club, HP, J attack, and Forest Caterpillar work in their own scenes/issues rather than inside Awakening Forest.
 
 ## Risks / Unknowns
-- Issue #1 intentionally does not fix the code conflicts; they must not be treated as completed until their later issues run.
-- Current code reads keys directly instead of using Godot InputMap actions, which is acceptable for the prototype but may complicate later rebinding or QA notation.
-- Script-drawn map geometry and manual coordinates may not line up with the forest background once issue #2 starts.
-- Existing prompt and weapon naming text can mislead QA if issue #4/#5 have not completed yet.
+- Collision rectangles are approximate from Art/UI coordinate guidance and need GUI playtest tuning.
+- The upper-path handoff is a placeholder state, not a real Tutorial Forest scene load.
+- Character placeholders still draw over the flat background; real sprite integration is deferred to Issue #3.
+- Movement lock and cutscene timing passed script validation, but needs QA in the Godot GUI for player-visible timing and camera framing.
 
 ## Next Recommended Tasks
-1. Producer reviews issue #1 role-state outputs and decides whether #2 may begin.
-2. Programmer starts issue #2 only after Producer accepts or explicitly allows the next phase.
-3. Keep future fixes scoped to the active issue body, not the historical visual-integration brief.
+1. QA tests Issue #2 in the Godot GUI: start position, self-talk, Town Girl entrance/dialogue/exit, movement lock/unlock, and upper-path handoff.
+2. Producer reviews all Issue #2 specialist outputs and decides whether Issue #3 may start.
+3. If accepted, Issue #3 should integrate character visuals without adding combat, pickup, or later route systems.
 
 ## Carry Forward
-- Version 0.1 remains narrow: wake under tree, meet town girl, guided forest route, side branch stop, wooden club pickup, first caterpillar/larva fight, town arrival.
+- Version 0.1 remains a three-scene chain: Awakening Forest, Tutorial Forest, Town Arrival.
 - The active GitHub issue body is the execution task brief; historical docs are reference only.
-- Issue #1 programmer work is an audit and role-state refresh, not gameplay implementation.
+- Issue #2 implementation is limited to Awakening Forest and currently ends at a Tutorial Forest handoff placeholder.

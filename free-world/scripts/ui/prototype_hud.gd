@@ -42,6 +42,13 @@ func set_weapon(text: String) -> void:
 	_weapon_label.text = "Weapon: " + text
 
 
+func set_opening_mode(enabled: bool) -> void:
+	_health_label.visible = not enabled
+	_weapon_label.visible = not enabled
+	_notice_label.visible = false
+	hide_prompt()
+
+
 func show_prompt(text: String) -> void:
 	_prompt_label.text = text
 	_prompt_label.visible = true
@@ -91,7 +98,7 @@ func is_dialogue_active() -> bool:
 
 
 func _update_dialogue_text() -> void:
-	var suffix := "\n\nE / Enter"
+	var suffix := "\n\nEnter"
 	_dialogue_text.text = _dialogue_lines[_dialogue_index] + suffix
 
 

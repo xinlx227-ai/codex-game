@@ -6,6 +6,27 @@ signal health_changed(current: int, maximum: int)
 signal defeated
 signal no_weapon_attack_requested
 
+const SPRITESHEET_PATH := "res://assets/sprites/characters/player/hero_otherworld_8dir_walk_6frame.png"
+const IDLE_SPRITESHEET_PATH := "res://assets/sprites/characters/player/hero_otherworld_8dir_idle.png"
+const FRAME_COLUMNS := 6
+const FRAME_ROWS := 8
+const IDLE_FRAME_COLUMNS := 1
+const IDLE_FRAME_ROWS := 8
+const JOG_START_COLUMN := 0
+const JOG_FRAME_COUNT := 6
+const JOG_FPS := 10.0
+const JOG_TO_IDLE_VISUAL_SCALE := 0.968
+const DIRECTION_NAMES := [
+	"east",
+	"northeast",
+	"north",
+	"northwest",
+	"west",
+	"southwest",
+	"south",
+	"southeast",
+]
+
 @export var move_speed: float = 115.0
 @export var max_health: int = 5
 @export var attack_range: float = 38.0
@@ -14,7 +35,11 @@ signal no_weapon_attack_requested
 var facing: Vector2 = Vector2.DOWN
 var has_weapon: bool = false
 var input_enabled: bool = true
+var attack_enabled: bool = true
 
+var _world_bounds: Rect2 = Rect2()
+var _visual_height: float = 150.0
+var _sprite: AnimatedSprite2D
 var _health: int = max_health
 var _attack_cooldown: float = 0.0
 var _attack_flash_timer: float = 0.0
@@ -25,8 +50,8 @@ var _invulnerable_timer: float = 0.0
 func _ready() -> void:
 	add_to_group("player")
 	_health = max_health
+	_ensure_sprite()
 	_ensure_collision()
-	_ensure_camera()
 	health_changed.emit(_health, max_health)
 
 
@@ -39,20 +64,22 @@ func _physics_process(delta: float) -> void:
 	if not input_enabled:
 		velocity = Vector2.ZERO
 		move_and_slide()
-		queue_redraw()
+		_update_animation(Vector2.ZERO)
 		return
 
 	var input_vector := _read_movement()
-	if input_vector.length_squared() > 0.0:
+	var is_moving := input_vector.length_squared() > 0.0
+	if is_moving:
 		facing = input_vector.normalized()
 
 	velocity = input_vector * move_speed
 	move_and_slide()
-	queue_redraw()
+	_clamp_to_world_bounds()
+	_update_animation(input_vector)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not input_enabled:
+	if not input_enabled or not attack_enabled:
 		return
 
 	if _event_pressed(event, [KEY_SPACE, KEY_J]):
@@ -93,6 +120,18 @@ func set_input_enabled(enabled: bool) -> void:
 	input_enabled = enabled
 	if not enabled:
 		velocity = Vector2.ZERO
+		_update_animation(Vector2.ZERO)
+
+
+func set_world_bounds(bounds: Rect2) -> void:
+	_world_bounds = bounds
+	_clamp_to_world_bounds()
+
+
+func set_visual_height(height: float) -> void:
+	_visual_height = max(height, 1.0)
+	_apply_sprite_scale()
+	_ensure_collision()
 
 
 func _try_attack() -> void:
@@ -106,20 +145,25 @@ func _try_attack() -> void:
 
 	_attack_flash_timer = 0.12
 	attack_requested.emit(global_position, facing.normalized(), attack_range, attack_damage)
-	queue_redraw()
 
 
 func _read_movement() -> Vector2:
-	var result := Vector2.ZERO
+	var horizontal := 0.0
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		result.x -= 1.0
+		horizontal -= 1.0
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		result.x += 1.0
+		horizontal += 1.0
+
+	var vertical := 0.0
 	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
-		result.y -= 1.0
+		vertical -= 1.0
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
-		result.y += 1.0
-	return result.normalized()
+		vertical += 1.0
+
+	var input_vector := Vector2(horizontal, vertical)
+	if input_vector.length_squared() > 1.0:
+		return input_vector.normalized()
+	return input_vector
 
 
 func _event_pressed(event: InputEvent, keys: Array[int]) -> bool:
@@ -130,48 +174,191 @@ func _event_pressed(event: InputEvent, keys: Array[int]) -> bool:
 
 
 func _ensure_collision() -> void:
-	if get_node_or_null("CollisionShape2D") != null:
+	var collision_shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if collision_shape == null:
+		collision_shape = CollisionShape2D.new()
+		collision_shape.name = "CollisionShape2D"
+		add_child(collision_shape)
+
+	collision_shape.position = Vector2(0.0, -_visual_height * 0.18)
+	var rectangle := collision_shape.shape as RectangleShape2D
+	if rectangle == null:
+		rectangle = RectangleShape2D.new()
+		collision_shape.shape = rectangle
+	rectangle.size = Vector2(_visual_height * 0.28, _visual_height * 0.36)
+
+
+func _ensure_sprite() -> void:
+	if _sprite != null:
 		return
 
-	var collision_shape := CollisionShape2D.new()
-	collision_shape.name = "CollisionShape2D"
-	collision_shape.position = Vector2(0.0, 5.0)
-	var rectangle := RectangleShape2D.new()
-	rectangle.size = Vector2(15.0, 20.0)
-	collision_shape.shape = rectangle
-	add_child(collision_shape)
+	_sprite = get_node_or_null("HeroAnimatedSprite") as AnimatedSprite2D
+	if _sprite == null:
+		_sprite = AnimatedSprite2D.new()
+		_sprite.name = "HeroAnimatedSprite"
+		add_child(_sprite)
+
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_sprite.sprite_frames = _build_sprite_frames()
+	_sprite.animation = &"idle_south"
+	_sprite.frame = 0
+	_apply_sprite_scale()
+	_update_animation(Vector2.ZERO)
 
 
-func _ensure_camera() -> void:
-	if get_node_or_null("Camera2D") != null:
+func _build_sprite_frames() -> SpriteFrames:
+	var idle_texture := _load_texture(IDLE_SPRITESHEET_PATH)
+	var jog_texture := _load_texture(SPRITESHEET_PATH)
+	var idle_frame_size := Vector2(
+		idle_texture.get_width() / float(IDLE_FRAME_COLUMNS),
+		idle_texture.get_height() / float(IDLE_FRAME_ROWS)
+	)
+	var jog_frame_size := Vector2(
+		jog_texture.get_width() / float(FRAME_COLUMNS),
+		jog_texture.get_height() / float(FRAME_ROWS)
+	)
+	var frames := SpriteFrames.new()
+
+	for animation_name in frames.get_animation_names():
+		frames.remove_animation(animation_name)
+
+	for row in range(DIRECTION_NAMES.size()):
+		var direction_name: String = DIRECTION_NAMES[row]
+		_add_single_frame_animation(frames, idle_texture, idle_frame_size, StringName("idle_%s" % direction_name), row, 0)
+		_add_row_animation(frames, jog_texture, jog_frame_size, StringName("jog_%s" % direction_name), row, JOG_START_COLUMN, JOG_FRAME_COUNT, JOG_FPS)
+	return frames
+
+
+func _add_single_frame_animation(
+	frames: SpriteFrames,
+	texture: Texture2D,
+	frame_size: Vector2,
+	animation_name: StringName,
+	row: int,
+	column: int
+) -> void:
+	frames.add_animation(animation_name)
+	frames.set_animation_speed(animation_name, 1.0)
+	frames.set_animation_loop(animation_name, false)
+	frames.add_frame(animation_name, _atlas_frame(texture, frame_size, row, column))
+
+
+func _add_row_animation(
+	frames: SpriteFrames,
+	texture: Texture2D,
+	frame_size: Vector2,
+	animation_name: StringName,
+	row: int,
+	start_column: int,
+	frame_count: int,
+	fps: float
+) -> void:
+	frames.add_animation(animation_name)
+	frames.set_animation_speed(animation_name, fps)
+	frames.set_animation_loop(animation_name, true)
+	for offset in range(frame_count):
+		frames.add_frame(animation_name, _atlas_frame(texture, frame_size, row, start_column + offset))
+
+
+func _atlas_frame(texture: Texture2D, frame_size: Vector2, row: int, column: int) -> AtlasTexture:
+	var atlas := AtlasTexture.new()
+	atlas.atlas = texture
+	atlas.region = Rect2(
+		Vector2(frame_size.x * column, frame_size.y * row),
+		frame_size
+	)
+	return atlas
+
+
+func _load_texture(path: String) -> Texture2D:
+	var texture := load(path) as Texture2D
+	if texture == null:
+		push_error("Failed to load texture: %s" % path)
+		return ImageTexture.create_from_image(Image.create(16, 16, false, Image.FORMAT_RGBA8))
+	return texture
+
+
+func _apply_sprite_scale() -> void:
+	if _sprite == null:
 		return
 
-	var camera := Camera2D.new()
-	camera.name = "Camera2D"
-	camera.zoom = Vector2(2.0, 2.0)
-	camera.limit_left = -260
-	camera.limit_top = -210
-	camera.limit_right = 1500
-	camera.limit_bottom = 220
-	camera.enabled = true
-	add_child(camera)
-	camera.make_current()
+	_apply_sprite_transform(String(_sprite.animation).begins_with("jog_"))
 
 
-func _draw() -> void:
-	var body_color := Color(0.22, 0.45, 0.95)
-	if _hurt_timer > 0.0:
-		body_color = Color(1.0, 0.32, 0.32)
+func _apply_sprite_transform(is_moving: bool) -> void:
+	if _sprite == null:
+		return
 
-	draw_rect(Rect2(Vector2(-10.0, 9.0), Vector2(20.0, 5.0)), Color(0.0, 0.0, 0.0, 0.24))
-	draw_rect(Rect2(Vector2(-8.0, -13.0), Vector2(16.0, 23.0)), body_color)
-	draw_rect(Rect2(Vector2(-6.0, -21.0), Vector2(12.0, 10.0)), Color(0.95, 0.74, 0.52))
-	draw_rect(Rect2(facing.normalized() * 8.0 - Vector2(2.0, 2.0), Vector2(4.0, 4.0)), Color(1.0, 1.0, 1.0))
+	var texture_size := _load_texture(SPRITESHEET_PATH).get_size()
+	var frame_height := texture_size.y / float(FRAME_ROWS)
+	var visual_scale: float = _visual_height / frame_height
+	if is_moving:
+		visual_scale *= JOG_TO_IDLE_VISUAL_SCALE
+	_sprite.scale = Vector2.ONE * visual_scale
+	_sprite.position = Vector2(0.0, -frame_height * visual_scale * 0.5)
 
-	if has_weapon:
-		var hand := facing.normalized() * 12.0
-		draw_line(hand, hand + facing.normalized() * 10.0, Color(0.56, 0.32, 0.13), 3.0)
 
-	if _attack_flash_timer > 0.0:
-		var direction := facing.normalized()
-		draw_line(direction * 12.0, direction * attack_range, Color(1.0, 0.95, 0.46), 5.0)
+func _update_animation(input_vector: Vector2) -> void:
+	if _sprite == null:
+		return
+
+	var is_moving := input_vector.length_squared() > 0.0
+	var animation_name := _animation_for_state(facing, is_moving)
+	if _sprite.animation != animation_name:
+		_sprite.animation = animation_name
+		_sprite.frame = 0
+	_apply_sprite_transform(is_moving)
+	_sprite.flip_h = false
+
+	if is_moving:
+		if not _sprite.is_playing():
+			_sprite.play()
+	else:
+		_sprite.stop()
+		_sprite.frame = 0
+
+
+func _animation_for_state(direction: Vector2, is_moving: bool) -> StringName:
+	var prefix := "idle"
+	if is_moving:
+		prefix = "jog"
+	return StringName("%s_%s" % [prefix, _direction_name_for_vector(direction)])
+
+
+func _direction_name_for_vector(direction: Vector2) -> String:
+	var horizontal := 0
+	var vertical := 0
+	if direction.x > 0.2:
+		horizontal = 1
+	elif direction.x < -0.2:
+		horizontal = -1
+	if direction.y > 0.2:
+		vertical = 1
+	elif direction.y < -0.2:
+		vertical = -1
+
+	if horizontal > 0 and vertical < 0:
+		return "northeast"
+	if horizontal < 0 and vertical < 0:
+		return "northwest"
+	if horizontal < 0 and vertical > 0:
+		return "southwest"
+	if horizontal > 0 and vertical > 0:
+		return "southeast"
+	if horizontal > 0:
+		return "east"
+	if horizontal < 0:
+		return "west"
+	if vertical < 0:
+		return "north"
+	return "south"
+
+
+func _clamp_to_world_bounds() -> void:
+	if _world_bounds.size.x <= 0.0 or _world_bounds.size.y <= 0.0:
+		return
+
+	position = Vector2(
+		clamp(position.x, _world_bounds.position.x, _world_bounds.position.x + _world_bounds.size.x),
+		clamp(position.y, _world_bounds.position.y, _world_bounds.position.y + _world_bounds.size.y)
+	)

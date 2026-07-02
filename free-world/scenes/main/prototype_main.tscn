@@ -1,6 +1,31 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dg7du25010vs6"]
 
-[ext_resource type="Script" path="res://scripts/core/prototype_main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bdksdbojtuj02" path="res://scripts/core/prototype_main.gd" id="1_main"]
+[ext_resource type="Texture2D" uid="uid://bw35hybttefp7" path="res://assets/maps/forest/opening_forest.png" id="2_background"]
+[ext_resource type="Script" uid="uid://cf8rv7adeeyoa" path="res://scripts/player/player_controller.gd" id="3_player"]
 
-[node name="PrototypeMain" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(35.112, 45.144)
+
+[node name="PrototypeMain" type="Node2D" unique_id=264615084]
 script = ExtResource("1_main")
+
+[node name="SingleScreenWorld" type="Node2D" parent="." unique_id=1452527858]
+
+[node name="OpeningForestFullBackground" type="Sprite2D" parent="SingleScreenWorld" unique_id=533240340]
+z_index = -100
+texture = ExtResource("2_background")
+centered = false
+
+[node name="Player" type="CharacterBody2D" parent="SingleScreenWorld" unique_id=47748409]
+position = Vector2(525, 825)
+script = ExtResource("3_player")
+
+[node name="HeroAnimatedSprite" type="AnimatedSprite2D" parent="SingleScreenWorld/Player" unique_id=633615195]
+position = Vector2(0, -62.7)
+scale = Vector2(0.400638, 0.400638)
+animation = &"idle_south"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SingleScreenWorld/Player" unique_id=1543946171]
+position = Vector2(0, -22.572)
+shape = SubResource("RectangleShape2D_player")

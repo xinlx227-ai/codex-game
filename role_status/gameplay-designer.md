@@ -15,43 +15,45 @@ Rules, feel, combat, progression, and tuning designer for the 2D top-down action
 - Owning final technical architecture, art, audio, or content integration.
 
 ## Current Focus
-- Issue #1: align the version 0.1 combat and input baseline before later implementation issues begin.
-- Keep the first combat as one forgiving tutorial fight: wooden club versus forest caterpillar / larva-style monster.
-- Do not expand combat into dodge, stamina, combos, classes, second enemies, or complex equipment.
+- Issue #2: define the Awakening Forest opening beat order, dialogue intent, movement lock, post-opening player permissions, and pacing target.
+- Keep the first scene focused on guided orientation: wake under the large tree, meet the Town Girl, watch her leave by the upper path, then move to that exit.
+- Do not move Wooden Club pickup, J attack, HP 10, Forest Caterpillar combat, side branches, or Town Arrival into Issue #2.
 
 ## Latest Work / Findings
-- Confirmed 0.1 baseline: the official first weapon term is wooden club, not wooden stick.
-- Confirmed 0.1 baseline: the player has 10 HP.
-- Confirmed 0.1 baseline: Enter advances interaction and dialogue.
-- Confirmed 0.1 baseline: J is the attack key.
-- Confirmed 0.1 baseline: the first enemy is a forest caterpillar / larva-style monster; slime remains a reserve weak enemy outside the main 0.1 route.
-- The town girl warns and reacts but does not fight for the player.
-- The first enemy pattern remains approach, wind-up, strike, recovery, and defeat.
+- Issue #2 beat order is final: player starts under the large tree, self-talk triggers automatically, Town Girl enters from the upper path, Town Girl reaches the player, opening dialogue plays, Town Girl exits back through the upper path, normal movement unlocks, then the player exits upward.
+- Player control rule: normal movement and all player actions are locked during self-talk, Town Girl entrance, conversation, and Town Girl exit.
+- After unlock, the player may only move through the Awakening Forest toward the upper-path exit.
+- No combat, pickup, broader interaction, constant proximity prompt, side-branch tutorial, or route-free exploration belongs in Issue #2.
+- Placeholder dialogue intent is approved: the player is confused and vulnerable; the Town Girl is local, gathering herbs or doing a similarly grounded errand, warns that the forest is dangerous, and asks the player to return toward town with her.
+- Opening dialogue should not explain the crossing mechanism, reveal a special Town Girl identity, introduce destiny lore, or describe broader RPG systems.
+- Expected pacing target: the full non-interactive opening should feel brief and guided, around 45-75 seconds in ordinary play, with 5-8 short dialogue lines total before movement unlocks.
 
 ## Proposed Changes
-- Accepted for 0.1: one wooden club basic attack, directional from current facing, readable short range, modest cooldown.
-- Accepted for 0.1: one forest caterpillar teaching encounter with visible anticipation before its attack.
-- Accepted for 0.1: 10 HP, simple damage feedback, light knockback or hit flash, and gentle 0 HP recovery.
-- Accepted for 0.1: no dodge, stamina, combo, class, skill tree, second main-route enemy, or complex equipment.
-- Later issue #5/#6: tune wooden club attack range, active frames, cooldown, and whiff feedback after the asset and input baseline are integrated.
-- Later issue #6: tune caterpillar HP, speed, wind-up, strike timing, recovery, contact rules, and player invulnerability spacing.
-- Later issue #6: verify the 0 HP recovery location and guidance line so the player cannot become hard-locked.
-- Rejected for 0.1: treating wooden stick as the official weapon name; it may appear only as stale historical wording to be replaced.
+- Approved placeholder dialogue draft for Issue #2:
+  - Traveler: "Where am I...? This is not anywhere I know."
+  - Traveler: "I do not remember coming here. I should stay calm."
+  - Town Girl: "Hey! Are you awake? You should not be under that tree alone."
+  - Town Girl: "I came out to gather herbs, but this forest is not safe today."
+  - Town Girl: "Can you walk? Follow the upper path back toward town."
+  - Town Girl: "I will go ahead and make sure the road is clear. Come after me."
+- The Town Girl should leave first so the player understands the upper path as the next goal without needing a quest log.
+- After movement unlock, the only required player lesson is "walk to the same upper path she used"; all other controls remain quiet.
+- Programmer may replace the sample wording with equivalent short lines if the same intent and scope are preserved.
+- QA acceptance for Gameplay Design: a first-time player should understand "I woke up lost, a local guide found me, she went up the path, I should follow" before receiving control.
 
 ## Risks / Unknowns
-- If enemy contact damage is always active outside the strike state, the first fight may feel unfair in a tight forest path.
-- If the wooden club range is too short relative to sprite scale, new players may trade damage every swing.
-- If the attack cooldown is too long, the wooden club may feel clumsy rather than vulnerable.
-- If the caterpillar wind-up is too subtle without animation, QA may read damage as random.
-- Final tuning depends on the later forest background scale, player sprite scale, collision shapes, enemy placement, and corridor width.
+- If Town Girl movement is too slow or dialogue is too long, the opening may feel like a cutscene wall before the player can act.
+- If the Town Girl leaves without a clear upward route cue, players may wander toward the lower/south path that Art / UI / Audio flagged as visually present.
+- If the scene exposes inspectables, pickup prompts, HP, weapon UI, or attack feedback, Issue #2 will falsely teach systems that belong to later issues.
+- If the player can move while the Town Girl is entering or exiting, the opening choreography can break or create confusing dialogue positions.
 
 ## Next Recommended Tasks
-1. Producer reviews issue #1 role-state outputs and decides whether issue #2 may begin.
-2. Programmer handles later issue #5 by renaming and wiring the weapon as wooden club with a minimal quick-slot/equipment state.
-3. Programmer handles later issue #6 by setting HP to 10, narrowing attack input to J, and validating the caterpillar teaching fight.
-4. QA tests whether a new player can win the first fight after seeing the caterpillar's wind-up, without using advanced mechanics.
-5. Art/UI/Audio supplies or confirms minimal hit, hurt, pickup, HP, and wooden club slot readability when later issues ask for production-ready presentation.
+1. Programmer implements Issue #2 opening sequence using the final beat order and movement-lock rule above.
+2. Programmer keeps post-unlock behavior to movement plus upper-path transition only.
+3. QA verifies the opening can be understood without quest log, combat UI, pickup prompts, or side-branch messaging.
+4. Producer reviews Issue #2 after specialist outputs are complete and decides whether Issue #3 may open.
+5. Later Issue #5/#6 work should preserve the existing 0.1 combat baseline: Wooden Club, J attack after pickup, HP 10, and Forest Caterpillar teaching fight.
 
 ## Carry Forward
-- Version 0.1 battle design is intentionally minimal: readable first danger, wooden club confidence, forest caterpillar teaching fight, no advanced combat systems.
-- Use the above tuning areas as ranges to verify in later issues, not as final locked numbers during issue #1.
+- Issue #2 gameplay design is complete when the opening sequence teaches direction and tone, then hands control back for a simple upward exit.
+- Version 0.1 battle design remains intentionally minimal for later issues: readable first danger, Wooden Club confidence, Forest Caterpillar teaching fight, no advanced combat systems.
