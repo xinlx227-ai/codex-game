@@ -24,7 +24,7 @@ script = ExtResource("3_player")
 [node name="HeroAnimatedSprite" type="AnimatedSprite2D" parent="SingleScreenWorld/Player" unique_id=633615195]
 position = Vector2(0, -62.7)
 scale = Vector2(0.400638, 0.400638)
-animation = &"idle_south"
+animation = &""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SingleScreenWorld/Player" unique_id=1543946171]
 position = Vector2(0, -22.572)

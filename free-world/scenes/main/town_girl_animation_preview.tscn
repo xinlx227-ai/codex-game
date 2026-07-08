@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dftvte54hla6y"]
+
+[ext_resource type="Script" uid="uid://bar4bnp35ftpd" path="res://scripts/core/town_girl_animation_preview.gd" id="1_preview"]
+[ext_resource type="Texture2D" uid="uid://bw35hybttefp7" path="res://assets/maps/forest/opening_forest.png" id="2_background"]
+
+[node name="TownGirlAnimationPreview" type="Node2D" unique_id=791863001]
+script = ExtResource("1_preview")
+
+[node name="SingleScreenWorld" type="Node2D" parent="." unique_id=1668820083]
+y_sort_enabled = true
+
+[node name="OpeningForestFullBackground" type="Sprite2D" parent="SingleScreenWorld" unique_id=1985494902]
+z_index = -100
+texture = ExtResource("2_background")
+centered = false
